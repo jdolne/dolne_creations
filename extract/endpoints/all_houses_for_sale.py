@@ -96,7 +96,7 @@ def processing_data(created_dataframe):
 
         individual_row_transformation["city"] = row.get("addressInfo").get("city")
 
-        individual_row_transformation["state"] = row.get("addressInfo").get("state")
+        individual_row_transformation["state_id"] = row.get("addressInfo").get("state")
 
         individual_row_transformation["zip"] = row.get("addressInfo").get("zip")
 
