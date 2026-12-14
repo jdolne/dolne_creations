@@ -33,55 +33,80 @@ def all_houses_for_sale_function():
 
         page_variable += 1
         pagination = response_json_value["nextPage"]
-        # pd.set_option('display.max_columns', None)
-        # pd.set_option('display.max_rows', None)
     
-    df = pd.DataFrame(creating_dataframe)
+    df = creating_dataframe
     return df
 
 def processing_data(created_dataframe):
-    for position in created_dataframe.index:
-    # I SHOULD ADD SOME LANGUAGE TO MAKE SURE SOME COLUMNS EXIST
-    # I think I could make this better by creating an object that was a the specific row (series) I want to transform. 
-    # I would iterate through this series rather than calling the position every single time as I am doing now.
-    # After transofrming the series I would add it to a new dataframe.
+    # This list will have the results of my per row transformations placed within it. 
+    # It eventually wil be turned from a list of dictionaries into a dataframe.
+    staging_dataframe = []
 
-        created_dataframe.loc[position,"new_construction"] = created_dataframe.loc[position,"listingMetadata"].get("isNewConstruction",False)
-        # amount
-        created_dataframe.loc[position,"price"] = created_dataframe.loc[position,"priceInfo"].get("amount") # turn this into an integer
-        # square_footage
-        created_dataframe.loc[position,"square_footage"] = created_dataframe.loc[position,"sqftInfo"].get("amount") # turn this into an integer
-        # listing_date
-        created_dataframe.loc[position,"listing_date"] = created_dataframe.loc[position,"daysOnMarket"].get("listingAddedDate")
-        # year_built
-        created_dataframe.loc[position,"year_built"] = created_dataframe.loc[position,"yearBuilt"].get("yearBuilt")
-        # lot_size
-        created_dataframe.loc[position,"lot_size"] = created_dataframe.loc[position,"lotSize"].get("amount")
-        # hoa_dues
-        created_dataframe.loc[position,"hoa_dues"] = created_dataframe.loc[position,"hoaDues"].get("amount")
-        # last_sale_date
-        created_dataframe.loc[position,"last_sale_date"] = column_processing.last_sale_data_processing(created_dataframe.loc[position,"lastSaleData"])
-        # latitude
-        created_dataframe.loc[position,"latitude"] = created_dataframe.loc[position,"addressInfo"].get("centroid").get("centroid").get("latitude")
-        # longitude
-        created_dataframe.loc[position,"longitude"] = created_dataframe.loc[position,"addressInfo"].get("centroid").get("centroid").get("longitude")
-        # street_address
-        created_dataframe.loc[position,"street_address"] = created_dataframe.loc[position,"addressInfo"].get("formattedStreetLine")
-        # city
-        created_dataframe.loc[position,"city"] = created_dataframe.loc[position,"addressInfo"].get("city")
-        # state
-        created_dataframe.loc[position,"state"] = created_dataframe.loc[position,"addressInfo"].get("state")
-        # zip
-        created_dataframe.loc[position,"zip"] = created_dataframe.loc[position,"addressInfo"].get("zip")
-        # unitNumberDisplayLevel
-        created_dataframe.loc[position,"possibly_the_apartment_number_if_multiple_units"] = created_dataframe.loc[position,"addressInfo"].get("unitNumberDisplayLevel")
-        # zip
-        created_dataframe.loc[position,"zip"] = created_dataframe.loc[position,"addressInfo"].get("zip")
+    for row in created_dataframe:
 
-    # Columns I didn't use but maybe should: brokers ,bathInfo -- to find more information on the bathrooms ,photoUrls
-    
-    processed_dataframe = created_dataframe[["propertyId", "listingId", "mlsId", "url", "dataSourceId", "new_construction", "propertyType", "last_sale_date", "beds", "baths", "price", "square_footage", "listing_date", "year_built", "lot_size", "hoa_dues", "fullBaths", "latitude", "longitude", "street_address", "city", "state", "zip", "possibly_the_apartment_number_if_multiple_units", "partialBaths", "servicePolicyId"]]
+        # I will put the finished dictionary within this empty dictionary and then append the dictionary 
+        # onto a new list. This process is quicker than indexing and iterating over every element.
+        # Columns I didn't use but maybe should: brokers ,bathInfo -- to find more information on the bathrooms ,photoUrls
+        individual_row_transformation = {}
 
-    return processed_dataframe.drop_duplicates()
+        # The key/value pairs within the empty dictionary
+        individual_row_transformation["property_id"] = row.get("propertyId")
+
+        individual_row_transformation["listing_id"] = row.get("listingId")
+
+        individual_row_transformation["mls_id"] = row.get("mlsId")
+
+        individual_row_transformation["listing_url"] = row.get("url")
+
+        individual_row_transformation["data_source_id"] = row.get("dataSourceId")
+
+        individual_row_transformation["new_construction"] = row.get("listingMetadata").get("isNewConstruction",False)
+
+        individual_row_transformation["property_type"] = row.get("propertyType")
+
+        individual_row_transformation["last_sale_date"] = column_processing.last_sale_data_processing(row.get("last_sale_date")) # This column required a special function because it is sometimes NA.
+
+        individual_row_transformation["beds"] = row.get("beds")
+
+        individual_row_transformation["baths"] = row.get("baths")
+
+        individual_row_transformation["price"] = row.get("priceInfo").get("amount")
+
+        individual_row_transformation["square_footage"] = row.get("sqftInfo").get("amount") # Still needs to be turned into an integer
+
+        individual_row_transformation["listing_date"] = row.get("daysOnMarket").get("listingAddedDate")
+
+        individual_row_transformation["year_built"] = row.get("yearBuilt").get("yearBuilt")
+
+        individual_row_transformation["lot_size"] = row.get("lotSize").get("amount")
+
+        individual_row_transformation["hoa_dues"] = row.get("hoaDues").get("amount")
+
+        individual_row_transformation["full_baths"] = row.get("fullBaths")
+
+        individual_row_transformation["partial_baths"] = row.get("partialBaths")
+
+        individual_row_transformation["latitude"] = row.get("addressInfo").get("centroid").get("centroid").get("latitude")
+
+        individual_row_transformation["longitude"] = row.get("addressInfo").get("centroid").get("centroid").get("longitude")
+
+        individual_row_transformation["street_address"] = row.get("addressInfo").get("formattedStreetLine")
+
+        individual_row_transformation["possibly_the_apartment_number_if_multiple_units"] = row.get("addressInfo").get("unitNumberDisplayLevel")
+
+        individual_row_transformation["city"] = row.get("addressInfo").get("city")
+
+        individual_row_transformation["state"] = row.get("addressInfo").get("state")
+
+        individual_row_transformation["zip"] = row.get("addressInfo").get("zip")
+
+        individual_row_transformation["service_policy_id"] = row.get("servicePolicyId")
+
+        # appending the processed row results into the list of json values.
+        staging_dataframe.append(individual_row_transformation)
+
+    final_dataframe = pd.DataFrame(staging_dataframe)
+
+    return final_dataframe.drop_duplicates()
 
 
