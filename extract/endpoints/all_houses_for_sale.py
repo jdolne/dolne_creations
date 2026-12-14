@@ -84,21 +84,21 @@ def processing_data(created_dataframe):
 
         individual_row_transformation["full_baths"] = row.get("fullBaths")
 
+        individual_row_transformation["partial_baths"] = row.get("partialBaths")
+
         individual_row_transformation["latitude"] = row.get("addressInfo").get("centroid").get("centroid").get("latitude")
 
         individual_row_transformation["longitude"] = row.get("addressInfo").get("centroid").get("centroid").get("longitude")
 
         individual_row_transformation["street_address"] = row.get("addressInfo").get("formattedStreetLine")
 
+        individual_row_transformation["possibly_the_apartment_number_if_multiple_units"] = row.get("addressInfo").get("unitNumberDisplayLevel")
+
         individual_row_transformation["city"] = row.get("addressInfo").get("city")
 
         individual_row_transformation["state"] = row.get("addressInfo").get("state")
 
         individual_row_transformation["zip"] = row.get("addressInfo").get("zip")
-
-        individual_row_transformation["possibly_the_apartment_number_if_multiple_units"] = row.get("addressInfo").get("unitNumberDisplayLevel")
-
-        individual_row_transformation["partial_baths"] = row.get("partialBaths")
 
         individual_row_transformation["service_policy_id"] = row.get("servicePolicyId")
 
