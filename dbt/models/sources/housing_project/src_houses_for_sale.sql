@@ -1,12 +1,11 @@
-
 Select
-    propertyId as property_id
-    , listingId as listing_id
-    , mlsId as mls_id
-    , url as listing_url
-    , dataSourceId as data_source_id
+    property_id
+    , listing_id
+    , mls_id
+    , listing_url
+    , data_source_id
     , new_construction
-    , propertyType as property_type
+    , property_type
     , last_sale_date
     , beds
     , baths
@@ -16,14 +15,14 @@ Select
     , year_built
     , lot_size
     , hoa_dues
-    , fullBaths as full_baths
+    , full_baths
+    , partial_baths
     , latitude
     , longitude
     , street_address
-    , city
-    , state as state_id
-    , zip
     , possibly_the_apartment_number_if_multiple_units
-    , partialBaths
-    , servicePolicyId
+    , city
+    , state_id
+    , zip
+    , service_policy_id
 from {{ source("dc_housing_project_raw_data", "raw_houses_for_sale")}}
