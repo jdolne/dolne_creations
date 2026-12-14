@@ -8,9 +8,9 @@ macros:
       arguments:
         - name: amount
           description: The amount in cents that you want to convert to dollars.
-          type: number
+          type: float
         - name: decimals
           description: The number of decimal places to round the result to (default is 2).
-          type: number
+          type: int
 
     

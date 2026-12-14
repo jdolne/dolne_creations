@@ -1,4 +1,4 @@
-{#
+/*
 Let's pretend the column amount in the raw_payments tables is in cents not dollars.
 
 To create a macro you need:
@@ -6,7 +6,7 @@ To create a macro you need:
 - variables that you want to call inside the macro... sometimes with default values
 - the actual code the macro is doing
 - the end macro statement
-#}
+*/
 
 {%- macro cents_to_dollars(amount, decimals = 2) -%}
 
