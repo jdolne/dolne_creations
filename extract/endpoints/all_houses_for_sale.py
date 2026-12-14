@@ -98,6 +98,10 @@ def processing_data(created_dataframe):
 
         individual_row_transformation["possibly_the_apartment_number_if_multiple_units"] = row.get("addressInfo").get("unitNumberDisplayLevel")
 
+        individual_row_transformation["partial_baths"] = row.get("partialBaths")
+
+        individual_row_transformation["service_policy_id"] = row.get("servicePolicyId")
+
         # appending the processed row results into the list of json values.
         staging_dataframe.append(individual_row_transformation)
 
