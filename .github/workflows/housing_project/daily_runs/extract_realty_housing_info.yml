@@ -1,0 +1,33 @@
+ # github/workflows/extract_realty_housing_info.yml
+
+on:
+  schedule:
+  - cron: '0 9 * * *' # Runs daily at 9:00 AM EST
+    timezone: "America/New_York"
+  workflow_dispatch: # this allows me the option to run the job manually in github actions. https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow
+
+jobs:
+
+  all_houses_for_sale: # workflow name
+
+    runs-on: ubuntu-latest # The type of runner that the job will run on
+
+    steps:
+      # Materialize requirements within virtual environment
+
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      
+      - name: Install Requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r extract/requirements.txt
+      
+      - name: Execute Python Script
+        run: |
+          python extract/load_to_bigquery.py
