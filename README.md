@@ -13,3 +13,6 @@ Try running the following commands:
 - Join the [dbt community](https://getdbt.com/community) to learn from other analytics engineers
 - Find [dbt events](https://events.getdbt.com) near you
 - Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+
+### Disclaimer
+- This is largerly a repository for me to grow my skills. I like to put the articles that help me solve problems directly within the code so I can reference it later. 

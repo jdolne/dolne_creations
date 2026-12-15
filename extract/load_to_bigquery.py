@@ -1,11 +1,7 @@
 import pandas as pd
 import config
 from google.cloud import bigquery
-from google.oauth2 import service_account
 import endpoints.all_houses_for_sale as all_houses_for_sale
-
-
-SERVICE_ACCOUNT_KEY_DC_HOUSING_PROJECT = config.SERVICE_ACCOUNT_KEY_DC_HOUSING_PROJECT
 
 PROJECT_ID = config.PROJECT_ID
 DATASET_ID = config.DATASET_ID
@@ -13,11 +9,7 @@ FOR_SALE_HOUSES_TABLE_ID = config.FOR_SALE_HOUSES_TABLE_ID # I think I should ma
 
 
 def get_bigquery_client() -> bigquery.Client:
-    credentials = service_account.Credentials.from_service_account_file(
-        SERVICE_ACCOUNT_KEY_DC_HOUSING_PROJECT,
-        scopes=["https://www.googleapis.com/auth/cloud-platform"],
-    )
-    return bigquery.Client(project=PROJECT_ID, credentials=credentials)
+    return bigquery.Client(project=PROJECT_ID)
 
 def load_dataframe_to_bigquery(
     client: bigquery.Client,
