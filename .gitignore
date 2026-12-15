@@ -10,6 +10,3 @@ logs/
 
 # VS Code paths
 .vscode/
-
-# 
-config.py
