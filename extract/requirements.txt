@@ -1,0 +1,8 @@
+requests==2.34.2
+pandas==3.0.6
+google-cloud-bigquery==3.46.1
+pandas-gbq>=0.26.1
+google-auth==2.63.6
+pyarrow==25.0.1
+db-dtypes==1.9.0
+google-cloud-secret-manager==2.34.0
