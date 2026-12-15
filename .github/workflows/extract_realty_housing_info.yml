@@ -42,7 +42,6 @@ jobs:
           # With some help from Claude and these articles, I was able to create the workload identity provider and pool in terminal 
           # https://cloud.google.com/blog/products/identity-security/enabling-keyless-authentication-from-github-actions
           # https://oneuptime.com/blog/post/2026-02-17-how-to-set-up-workload-identity-federation-for-github-actions-to-access-gcp-resources/view
-          # This was very difficult and not intuitiveto figure out and I needed to partner/vibe code out of this.
       
       - name: Execute Python Script
         run: |
