@@ -83,4 +83,4 @@ jobs:
         working-directory: dbt
         run: |
           dbt deps
-          dbt snapshot -s +snap_houses_for_sale --target prod
+          dbt build -s +snap_houses_for_sale --target prod
