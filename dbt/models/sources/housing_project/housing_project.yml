@@ -12,6 +12,6 @@ sources:
   
     - name: raw_houses_for_sale
       columns:
-        - name: propertyId
+        - name: property_id
           tests:
             - unique

@@ -10,3 +10,10 @@ logs/
 
 # VS Code paths
 .vscode/
+
+# Json files
+*.json
+
+# Random files that get created that I never want to commit
+.DS_Store
+.user.yml
