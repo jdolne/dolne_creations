@@ -2,7 +2,7 @@
 
 on:
   schedule:
-  - cron: '0 9 * * *' # Runs daily at 9:00 AM EST
+  - cron: '53 7 * * *' # Runs daily at 7:53 AM EST
     timezone: "America/New_York"
   workflow_dispatch: # this allows me the option to run the job manually in github actions. https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow
 
