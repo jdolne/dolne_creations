@@ -2,10 +2,12 @@ import pandas as pd
 import config
 from google.cloud import bigquery
 import endpoints.all_houses_for_sale as all_houses_for_sale
+import endpoints.all_houses_sold as all_houses_sold
 
 PROJECT_ID = config.PROJECT_ID
 DATASET_ID = config.DATASET_ID
-FOR_SALE_HOUSES_TABLE_ID = config.FOR_SALE_HOUSES_TABLE_ID # I think I should make this a variable that requires a value for the table.
+FOR_SALE_HOUSES_TABLE_ID = config.FOR_SALE_HOUSES_TABLE_ID 
+SOLD_HOUSES_WITHIN_SEVEN_DAYS_TABLE_ID = config.SOLD_HOUSES_WITHIN_SEVEN_DAYS_TABLE_ID 
 
 
 def get_bigquery_client() -> bigquery.Client:
@@ -28,13 +30,22 @@ def load_dataframe_to_bigquery(
     print(f"Loaded {load_job.output_rows} rows into {table_ref} "
           f"(table now has {table.num_rows} total rows).")
 
-#ask Claude what this is doing
 if __name__ == "__main__": 
-    # Crete dataframe
+    # Creating houses for sale dataframe
     houses_for_sale_dataframe = all_houses_for_sale.all_houses_for_sale_function()
-    # process dataframe
-    processed_dataframe = all_houses_for_sale.processing_data(houses_for_sale_dataframe)
+    # Processing houses for sale dataframe
+    processed_dataframe_for_sale = all_houses_for_sale.processing_data(houses_for_sale_dataframe)
+    
+    # Creating houses sold within 7 days dataframe
+    houses_sold_seven_days_dataframe = all_houses_sold.all_houses_sold_seven_days_function()
+    # Processing houses sold within 7 days dataframe
+    processed_dataframe_sold = all_houses_sold.processing_data(houses_sold_seven_days_dataframe)
+    
     # Create bigquery client
     client = get_bigquery_client()
+
     # Load data into table
-    load_dataframe_to_bigquery(client, processed_dataframe, DATASET_ID, FOR_SALE_HOUSES_TABLE_ID)
+    # houses for sale
+    load_dataframe_to_bigquery(client, processed_dataframe_for_sale, DATASET_ID, FOR_SALE_HOUSES_TABLE_ID)
+    # houses sold within the last 7 days
+    load_dataframe_to_bigquery(client, processed_dataframe_sold, DATASET_ID, SOLD_HOUSES_WITHIN_SEVEN_DAYS_TABLE_ID)

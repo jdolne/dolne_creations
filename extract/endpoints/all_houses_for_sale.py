@@ -18,7 +18,8 @@ def all_houses_for_sale_function():
             "locationName": "Washington",
             "locationSubName": "DC",
             "resultCount":1000,
-            "page":page_variable
+            "page":page_variable,
+            "searchType": "For_Sale"
         }
 
         headers = {
@@ -33,6 +34,12 @@ def all_houses_for_sale_function():
 
         page_variable += 1
         pagination = response_json_value["nextPage"]
+
+        #If there are more that 10 pages there are 10,000 results which should not 
+        # be possible in DC. This probably means there is an error with the API.
+        if page_variable > 10: 
+            break
+            
     
     df = creating_dataframe
     return df
@@ -64,7 +71,7 @@ def processing_data(created_dataframe):
 
         individual_row_transformation["property_type"] = row.get("propertyType")
 
-        individual_row_transformation["last_sale_date"] = column_processing.last_sale_data_processing(row.get("last_sale_date")) # This column required a special function because it is sometimes NA.
+        individual_row_transformation["last_sale_date"] = column_processing.last_sale_data_processing(row.get("lastSaleData")) # This column required a special function because it is sometimes NA.
 
         individual_row_transformation["beds"] = row.get("beds")
 
