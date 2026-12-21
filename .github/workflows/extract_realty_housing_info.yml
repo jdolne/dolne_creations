@@ -84,3 +84,4 @@ jobs:
         run: |
           dbt deps
           dbt build -s +snap_houses_for_sale --target prod
+          dbt build -s +inc_all_houses_sold --target prod
