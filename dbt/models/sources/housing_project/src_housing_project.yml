@@ -16,6 +16,14 @@ sources:
         The data is pulled from the Realty API and is stored in the raw_houses_sold_seven_days table.
         The grain is the property_id, which is unique for each property. I will use this table to create 
         an incremental model that stores all houses sold.
+      data_tests:
+        - dbt_utils.unique_combination_of_columns:
+            arguments:
+              combination_of_columns:
+                - property_id
+                - listing_id
+            config:
+              severity: warn
       columns:
         - name: property_id
           tests:

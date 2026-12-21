@@ -6,6 +6,14 @@ models:
       The grain is the property_id, which is unique for each property. I try to join in situations where the price has changed from what 
       I currently have in the table and when the property_id and listing_id are different. I will use this table to create 
       an incremental model that stores all houses sold.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - property_id
+              - listing_id
+          config:
+            severity: error
     columns:
       - name: property_id
         tests:
