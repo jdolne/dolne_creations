@@ -83,4 +83,4 @@ jobs:
         working-directory: dbt
         run: |
           dbt deps
-          dbt % dbt build -s +tag:project_housing --target prod
+          dbt build -s +tag:project_housing --target prod
