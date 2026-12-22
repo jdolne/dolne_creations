@@ -1,0 +1,44 @@
+version: 2
+sources:
+# source yml files are what creates sources not the preceding models.
+# If you have an error for a source table, the problem is upsteam not within the source model.
+# I define the destination source schema within the model folder in dbt_project.yml
+# The schema in which I find the source model and put it in DBT is defined here.
+
+- name: dc_housing_project_raw_data
+  database: dolne-creations
+  schema: dc_housing_project_raw_data 
+  tables:
+
+    - name: raw_houses_sold_seven_days
+      description: >
+        This table holds the houses that have been sold within the last sevent days.
+        The data is pulled from the Realty API and is stored in the raw_houses_sold_seven_days table.
+        The grain is the property_id, which is unique for each property. I will use this table to create 
+        an incremental model that stores all houses sold.
+      data_tests:
+        - dbt_utils.unique_combination_of_columns:
+            arguments:
+              combination_of_columns:
+                - property_id
+                - listing_id
+            config:
+              severity: warn
+      columns:
+        - name: property_id
+          tests:
+            - unique
+            - not_null
+        - name: listing_id
+          description: >
+            My assumption is that the listing_id is the unique identifier for each instance a house is 
+            sold. I need to use this in conjunction with property_id to determine if a house is being sold again or
+            if old data is being pulled from the API for a previous selling.
+          tests:
+            - not_null
+
+    - name: raw_houses_for_sale
+      columns:
+        - name: property_id
+          tests:
+            - unique

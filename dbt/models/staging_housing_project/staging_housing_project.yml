@@ -1,0 +1,28 @@
+version: 2
+models: 
+  - name: inc_all_houses_sold 
+    description: >
+      This table holds all the houses that have been sold. I use the raw_houses_sold_seven_days table to create this incremental model.
+      The grain is the property_id, which is unique for each property. I try to join in situations where the price has changed from what 
+      I currently have in the table and when the property_id and listing_id are different. I will use this table to create 
+      an incremental model that stores all houses sold.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - property_id
+              - listing_id
+          config:
+            severity: error
+    columns:
+      - name: property_id
+        tests:
+          - unique
+      - name: listing_id
+        description: >
+          My assumption is that the listing_id is the unique identifier for each instance a house is 
+          sold. I need to use this in conjunction with property_id to determine if a house is being sold again or
+          if old data is being pulled from the API for a previous selling.
+      - name: price
+        tests:
+          - not_null

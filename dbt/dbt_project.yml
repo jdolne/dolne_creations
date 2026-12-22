@@ -46,5 +46,7 @@ models:
     sources:
       housing_project:
         +schema: dc_housing_project_sources
+    staging_housing_project:
+      +schema: dc_housing_project_staging_data
   dbt_bigquery_monitoring:
     +schema: "dbt_bigquery_monitoring"
