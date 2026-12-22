@@ -3,8 +3,6 @@ snapshots:
     relation: ref('src_houses_for_sale')
     description:  The snapshot table to track when and for how long houses are for sale.
     config:
-      database: dolne-creations
-      schema: dc_housing_project_sources
       strategy: check
       check_cols: #start fixing everything below
         - price

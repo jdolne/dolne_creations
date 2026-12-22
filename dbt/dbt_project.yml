@@ -46,7 +46,16 @@ models:
     sources:
       housing_project:
         +schema: dc_housing_project_sources
+        +tags: "project_housing"
     staging_housing_project:
-      +schema: dc_housing_project_staging_data
+      +schema: dc_housing_project_staging
+      +tags: "project_housing"
   dbt_bigquery_monitoring:
     +schema: "dbt_bigquery_monitoring"
+
+snapshots:
+  dolne_creations:
+    housing_project_snapshots:
+      +database: dolne-creations
+      +schema: dc_housing_project_snapshots
+      +tags: "project_housing"
