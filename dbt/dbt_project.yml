@@ -37,6 +37,10 @@ dbt-cloud:
 # name at the top level makes dbt look for a project by that name, find nothing,
 # and silently ignore the config.
 models:
+  +persist_docs:
+    # https://docs.getdbt.com/reference/resource-configs/persist_docs?version=2
+    relation: true
+    columns: true
   dolne_creations:
     # Applies to all files under models/example/
     example:
@@ -54,6 +58,10 @@ models:
     +schema: "dbt_bigquery_monitoring"
 
 snapshots:
+  +persist_docs:
+    # https://docs.getdbt.com/reference/resource-configs/persist_docs?version=2
+    relation: true
+    columns: true
   dolne_creations:
     housing_project_snapshots:
       +database: dolne-creations
