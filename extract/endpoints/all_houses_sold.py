@@ -113,6 +113,10 @@ def processing_data(created_dataframe):
 
     final_dataframe = pd.DataFrame(staging_dataframe)
 
+    final_dataframe = final_dataframe.astype({"year_build": "int64", "full_baths": "int64"})
+    # Long term I want to type cast all columns, I most likely will need to use astype rather than this methed but right now I don't want to change this.
+    final_dataframe[['last_sale_date']] = final_dataframe[['last_sale_date']].apply(pd.to_datetime) 
+
     return final_dataframe.drop_duplicates()
 
 

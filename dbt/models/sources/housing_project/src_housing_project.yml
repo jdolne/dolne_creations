@@ -8,8 +8,8 @@ sources:
 - name: dc_housing_project_raw_data
   database: dolne-creations
   schema: dc_housing_project_raw_data 
-  tables:
 
+  tables:
     - name: raw_houses_sold_seven_days
       description: >
         This table holds the houses that have been sold within the last sevent days.
@@ -36,7 +36,16 @@ sources:
             if old data is being pulled from the API for a previous selling.
           tests:
             - not_null
-
+        - name: last_sale_date
+          data_type: timestamp #be aware that this doesn't get analyzed as a test. This is just for documentation purposes. I should probably use dbt utils or anothe way to test data type eventually.
+          description: >
+            This is the date that the house was last sold on. It should always be within the last seven days.
+          tests:
+            - not_null
+            - dbt_utils.expression_is_true:
+                arguments:
+                  expression: '>= timestamp_sub(current_timestamp(), interval 8 day)' #I am being lazy and saying 8 days instead of standardizing the timestamp time upstream
+            
     - name: raw_houses_for_sale
       columns:
         - name: property_id

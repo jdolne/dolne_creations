@@ -1,5 +1,5 @@
 version: 2
-models: 
+models:
   - name: inc_all_houses_sold 
     description: >
       This table holds all the houses that have been sold. I use the raw_houses_sold_seven_days table to create this incremental model.
@@ -26,3 +26,6 @@ models:
       - name: price
         tests:
           - not_null
+      - name: updated_at
+        description: >
+          This is the timestamp of when the row was last updated. This currently uses UTC.

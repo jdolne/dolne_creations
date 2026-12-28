@@ -3,6 +3,7 @@
         materialized='incremental',
         incremental_strategy = 'merge', 
         unique_key = ['property_id','listing_id'],
+        incremental_predicates = ["DBT_INTERNAL_DEST.last_sale_date >= timestamp_sub(current_timestamp(), interval 7 day)"],
     )
 }}
 
@@ -27,10 +28,10 @@ Select
     , src_houses_sold_seven_days.price
     , src_houses_sold_seven_days.square_footage
     , src_houses_sold_seven_days.listing_date
-    , src_houses_sold_seven_days.year_built
+    , cast(src_houses_sold_seven_days.year_built as int) as year_built
     , src_houses_sold_seven_days.lot_size
     , src_houses_sold_seven_days.hoa_dues
-    , src_houses_sold_seven_days.full_baths
+    , cast(src_houses_sold_seven_days.full_baths as int) as full_baths
     , src_houses_sold_seven_days.partial_baths
     , src_houses_sold_seven_days.latitude
     , src_houses_sold_seven_days.longitude
@@ -40,6 +41,7 @@ Select
     , src_houses_sold_seven_days.state_id
     , src_houses_sold_seven_days.zip
     , src_houses_sold_seven_days.service_policy_id
+    , current_timestamp() as updated_at
 from src_houses_sold_seven_days
 {% if is_incremental() %}
 left join {{ this }} as existing_data
